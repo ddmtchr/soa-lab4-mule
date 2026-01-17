@@ -1,0 +1,1126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch="http://com/ddmtchr/soalab/schema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://com/ddmtchr/soalab/schema" targetNamespace="http://com/ddmtchr/soalab/schema">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://com/ddmtchr/soalab/schema">
+
+<!--    Simple types-->
+    <xs:simpleType name="IdType">
+        <xs:restriction base="xs:long"/>
+    </xs:simpleType>
+
+    <xs:simpleType name="NonEmptyString">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="FilterOperation">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="EQ"/>
+            <xs:enumeration value="NE"/>
+            <xs:enumeration value="GT"/>
+            <xs:enumeration value="GE"/>
+            <xs:enumeration value="LT"/>
+            <xs:enumeration value="LE"/>
+            <xs:enumeration value="LIKE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DragonType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="WATER"/>
+            <xs:enumeration value="UNDERGROUND"/>
+            <xs:enumeration value="AIR"/>
+            <xs:enumeration value="FIRE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+<!--    Complex types-->
+    <xs:complexType name="CaveRequest">
+        <xs:sequence>
+            <xs:element name="name" type="tns:NonEmptyString"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CaveResponse">
+        <xs:sequence>
+            <xs:element name="id" type="tns:IdType"/>
+            <xs:element name="name" type="tns:NonEmptyString"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TeamRequest">
+        <xs:sequence>
+            <xs:element name="name" type="tns:NonEmptyString"/>
+            <xs:element minOccurs="0" name="cave" type="tns:CaveResponse"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TeamResponse">
+        <xs:sequence>
+            <xs:element name="id" type="tns:IdType"/>
+            <xs:element name="name" type="tns:NonEmptyString"/>
+            <xs:element minOccurs="0" name="cave" type="tns:CaveResponse"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PersonRequest">
+        <xs:sequence>
+            <xs:element name="name" type="tns:NonEmptyString"/>
+            <xs:element minOccurs="0" name="birthday" type="xs:date"/>
+            <xs:element minOccurs="0" name="height">
+                <xs:simpleType>
+                    <xs:restriction base="xs:long">
+                        <xs:minInclusive value="1"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="weight">
+                <xs:simpleType>
+                    <xs:restriction base="xs:double">
+                        <xs:minInclusive value="1"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="passportID">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:minLength value="7"/>
+                        <xs:maxLength value="34"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="team" type="tns:TeamResponse"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PersonResponse">
+        <xs:sequence>
+            <xs:element name="id" type="tns:IdType"/>
+            <xs:element name="name" type="tns:NonEmptyString"/>
+            <xs:element minOccurs="0" name="birthday" type="xs:date"/>
+            <xs:element minOccurs="0" name="height">
+                <xs:simpleType>
+                    <xs:restriction base="xs:long">
+                        <xs:minInclusive value="1"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="weight">
+                <xs:simpleType>
+                    <xs:restriction base="xs:double">
+                        <xs:minInclusive value="1"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="passportID">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:minLength value="7"/>
+                        <xs:maxLength value="34"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="team" type="tns:TeamResponse"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CoordinatesRequest">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="x">
+                <xs:simpleType>
+                    <xs:restriction base="xs:decimal">
+                        <xs:maxInclusive value="135"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="y" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CoordinatesResponse">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="x">
+                <xs:simpleType>
+                    <xs:restriction base="xs:float">
+                        <xs:maxInclusive value="135"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="y" type="xs:float"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="DragonRequest">
+        <xs:sequence>
+            <xs:element name="name" type="tns:NonEmptyString"/>
+            <xs:element name="coordinates" type="tns:CoordinatesRequest"/>
+            <xs:element minOccurs="0" name="age">
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <xs:minInclusive value="1"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="description" type="xs:string"/>
+            <xs:element name="weight">
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <xs:minInclusive value="1"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="type" type="tns:DragonType"/>
+            <xs:element minOccurs="0" name="killer" type="tns:PersonResponse"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="DragonResponse">
+        <xs:sequence>
+            <xs:element name="id" type="tns:IdType"/>
+            <xs:element name="name" type="tns:NonEmptyString"/>
+            <xs:element name="coordinates" type="tns:CoordinatesResponse"/>
+            <xs:element name="creationDate" type="xs:dateTime"/>
+            <xs:element minOccurs="0" name="age">
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <xs:minInclusive value="1"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="description" type="xs:string"/>
+            <xs:element name="weight">
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <xs:minInclusive value="1"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="type" type="tns:DragonType"/>
+            <xs:element minOccurs="0" name="killer" type="tns:PersonResponse"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="DragonTypeCount">
+        <xs:sequence>
+            <xs:element name="type" type="tns:DragonType"/>
+            <xs:element name="count" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Filter">
+        <xs:sequence>
+            <xs:element name="field" type="tns:NonEmptyString"/>
+            <xs:element name="op" type="tns:FilterOperation"/>
+            <xs:element name="value" type="tns:NonEmptyString"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!--    Requests/responses-->
+
+    <!-- Create cave -->
+    <xs:element name="CreateCaveRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cave" type="tns:CaveRequest"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateCaveResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cave" type="tns:CaveResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Get cave by id -->
+    <xs:element name="GetCaveByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetCaveByIdResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cave" type="tns:CaveResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Update cave -->
+    <xs:element name="UpdateCaveRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+                <xs:element name="cave" type="tns:CaveRequest"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UpdateCaveResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cave" type="tns:CaveResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Delete cave -->
+    <xs:element name="DeleteCaveRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="DeleteCaveResponse">
+        <xs:complexType/>
+    </xs:element>
+
+    <!-- Find all caves -->
+    <xs:element name="FindAllCavesRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="FindAllCavesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" name="cave" type="tns:CaveResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Create team -->
+    <xs:element name="CreateTeamRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="team" type="tns:TeamRequest"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateTeamResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="team" type="tns:TeamResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Get team by id -->
+    <xs:element name="GetTeamByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetTeamByIdResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="team" type="tns:TeamResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Update team -->
+    <xs:element name="UpdateTeamRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+                <xs:element name="team" type="tns:TeamRequest"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UpdateTeamResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="team" type="tns:TeamResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Delete team -->
+    <xs:element name="DeleteTeamRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="DeleteTeamResponse">
+        <xs:complexType/>
+    </xs:element>
+
+    <!-- Find all teams -->
+    <xs:element name="FindAllTeamsRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="FindAllTeamsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" name="team" type="tns:TeamResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Create person -->
+    <xs:element name="CreatePersonRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="person" type="tns:PersonRequest"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreatePersonResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="person" type="tns:PersonResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Get person by id -->
+    <xs:element name="GetPersonByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetPersonByIdResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="person" type="tns:PersonResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Update person -->
+    <xs:element name="UpdatePersonRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+                <xs:element name="person" type="tns:PersonRequest"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UpdatePersonResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="person" type="tns:PersonResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Delete person -->
+    <xs:element name="DeletePersonRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="DeletePersonResponse">
+        <xs:complexType/>
+    </xs:element>
+
+    <!-- Find all persons -->
+    <xs:element name="FindAllPersonsRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="FindAllPersonsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" name="person" type="tns:PersonResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Create dragon -->
+    <xs:element name="CreateDragonRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="dragon" type="tns:DragonRequest"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateDragonResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="dragon" type="tns:DragonResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Get dragon by id -->
+    <xs:element name="GetDragonByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetDragonByIdResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="dragon" type="tns:DragonResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Update dragon -->
+    <xs:element name="UpdateDragonRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+                <xs:element name="dragon" type="tns:DragonRequest"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UpdateDragonResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="dragon" type="tns:DragonResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Delete dragon -->
+    <xs:element name="DeleteDragonRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="tns:IdType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="DeleteDragonResponse">
+        <xs:complexType/>
+    </xs:element>
+
+    <!-- Find all dragons -->
+    <xs:element name="SearchDragonsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element default="0" minOccurs="0" name="page" type="xs:integer"/>
+                <xs:element default="10" minOccurs="0" name="size" type="xs:integer"/>
+                <xs:element minOccurs="0" name="sort" type="xs:string"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" name="filter" type="tns:Filter"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SearchDragonsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" name="dragon" type="tns:DragonResponse"/>
+                <xs:element name="page" type="xs:integer"/>
+                <xs:element name="size" type="xs:integer"/>
+                <xs:element name="total" type="xs:integer"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Get min dragon by name -->
+    <xs:element name="GetMinByNameDragonRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="GetMinByNameDragonResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="dragon" type="tns:DragonResponse"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Count dragons by type -->
+    <xs:element name="CountByTypeDragonRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="CountByTypeDragonResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="4" minOccurs="0" name="entry" type="tns:DragonTypeCount"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Count dragons by type greater than -->
+    <xs:element name="CountByTypeGreaterDragonRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="type" type="tns:DragonType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CountByTypeGreaterDragonResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="number" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="GetTeamByIdRequest">
+    <wsdl:part element="tns:GetTeamByIdRequest" name="GetTeamByIdRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CountByTypeDragonResponse">
+    <wsdl:part element="tns:CountByTypeDragonResponse" name="CountByTypeDragonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CountByTypeGreaterDragonResponse">
+    <wsdl:part element="tns:CountByTypeGreaterDragonResponse" name="CountByTypeGreaterDragonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreateTeamRequest">
+    <wsdl:part element="tns:CreateTeamRequest" name="CreateTeamRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="SearchDragonsResponse">
+    <wsdl:part element="tns:SearchDragonsResponse" name="SearchDragonsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CountByTypeDragonRequest">
+    <wsdl:part element="tns:CountByTypeDragonRequest" name="CountByTypeDragonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeleteTeamRequest">
+    <wsdl:part element="tns:DeleteTeamRequest" name="DeleteTeamRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetTeamByIdResponse">
+    <wsdl:part element="tns:GetTeamByIdResponse" name="GetTeamByIdResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeletePersonRequest">
+    <wsdl:part element="tns:DeletePersonRequest" name="DeletePersonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreatePersonRequest">
+    <wsdl:part element="tns:CreatePersonRequest" name="CreatePersonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreateCaveResponse">
+    <wsdl:part element="tns:CreateCaveResponse" name="CreateCaveResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetPersonByIdRequest">
+    <wsdl:part element="tns:GetPersonByIdRequest" name="GetPersonByIdRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="FindAllCavesRequest">
+    <wsdl:part element="tns:FindAllCavesRequest" name="FindAllCavesRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="FindAllPersonsRequest">
+    <wsdl:part element="tns:FindAllPersonsRequest" name="FindAllPersonsRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CountByTypeGreaterDragonRequest">
+    <wsdl:part element="tns:CountByTypeGreaterDragonRequest" name="CountByTypeGreaterDragonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeleteTeamResponse">
+    <wsdl:part element="tns:DeleteTeamResponse" name="DeleteTeamResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeleteDragonRequest">
+    <wsdl:part element="tns:DeleteDragonRequest" name="DeleteDragonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreateTeamResponse">
+    <wsdl:part element="tns:CreateTeamResponse" name="CreateTeamResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetDragonByIdResponse">
+    <wsdl:part element="tns:GetDragonByIdResponse" name="GetDragonByIdResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="SearchDragonsRequest">
+    <wsdl:part element="tns:SearchDragonsRequest" name="SearchDragonsRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeletePersonResponse">
+    <wsdl:part element="tns:DeletePersonResponse" name="DeletePersonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeleteCaveResponse">
+    <wsdl:part element="tns:DeleteCaveResponse" name="DeleteCaveResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeleteCaveRequest">
+    <wsdl:part element="tns:DeleteCaveRequest" name="DeleteCaveRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="FindAllTeamsRequest">
+    <wsdl:part element="tns:FindAllTeamsRequest" name="FindAllTeamsRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="FindAllTeamsResponse">
+    <wsdl:part element="tns:FindAllTeamsResponse" name="FindAllTeamsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreateDragonResponse">
+    <wsdl:part element="tns:CreateDragonResponse" name="CreateDragonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetCaveByIdRequest">
+    <wsdl:part element="tns:GetCaveByIdRequest" name="GetCaveByIdRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreatePersonResponse">
+    <wsdl:part element="tns:CreatePersonResponse" name="CreatePersonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetPersonByIdResponse">
+    <wsdl:part element="tns:GetPersonByIdResponse" name="GetPersonByIdResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeleteDragonResponse">
+    <wsdl:part element="tns:DeleteDragonResponse" name="DeleteDragonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetDragonByIdRequest">
+    <wsdl:part element="tns:GetDragonByIdRequest" name="GetDragonByIdRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="UpdateTeamRequest">
+    <wsdl:part element="tns:UpdateTeamRequest" name="UpdateTeamRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="UpdatePersonResponse">
+    <wsdl:part element="tns:UpdatePersonResponse" name="UpdatePersonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="UpdateDragonResponse">
+    <wsdl:part element="tns:UpdateDragonResponse" name="UpdateDragonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetCaveByIdResponse">
+    <wsdl:part element="tns:GetCaveByIdResponse" name="GetCaveByIdResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreateCaveRequest">
+    <wsdl:part element="tns:CreateCaveRequest" name="CreateCaveRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CreateDragonRequest">
+    <wsdl:part element="tns:CreateDragonRequest" name="CreateDragonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="UpdateDragonRequest">
+    <wsdl:part element="tns:UpdateDragonRequest" name="UpdateDragonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="UpdateCaveResponse">
+    <wsdl:part element="tns:UpdateCaveResponse" name="UpdateCaveResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="UpdatePersonRequest">
+    <wsdl:part element="tns:UpdatePersonRequest" name="UpdatePersonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="FindAllPersonsResponse">
+    <wsdl:part element="tns:FindAllPersonsResponse" name="FindAllPersonsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="UpdateCaveRequest">
+    <wsdl:part element="tns:UpdateCaveRequest" name="UpdateCaveRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="FindAllCavesResponse">
+    <wsdl:part element="tns:FindAllCavesResponse" name="FindAllCavesResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="UpdateTeamResponse">
+    <wsdl:part element="tns:UpdateTeamResponse" name="UpdateTeamResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetMinByNameDragonResponse">
+    <wsdl:part element="tns:GetMinByNameDragonResponse" name="GetMinByNameDragonResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetMinByNameDragonRequest">
+    <wsdl:part element="tns:GetMinByNameDragonRequest" name="GetMinByNameDragonRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="SchemaPort">
+    <wsdl:operation name="GetTeamById">
+      <wsdl:input message="tns:GetTeamByIdRequest" name="GetTeamByIdRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:GetTeamByIdResponse" name="GetTeamByIdResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CountByTypeDragon">
+      <wsdl:input message="tns:CountByTypeDragonRequest" name="CountByTypeDragonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:CountByTypeDragonResponse" name="CountByTypeDragonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CountByTypeGreaterDragon">
+      <wsdl:input message="tns:CountByTypeGreaterDragonRequest" name="CountByTypeGreaterDragonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:CountByTypeGreaterDragonResponse" name="CountByTypeGreaterDragonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateTeam">
+      <wsdl:input message="tns:CreateTeamRequest" name="CreateTeamRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:CreateTeamResponse" name="CreateTeamResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchDragons">
+      <wsdl:input message="tns:SearchDragonsRequest" name="SearchDragonsRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:SearchDragonsResponse" name="SearchDragonsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTeam">
+      <wsdl:input message="tns:DeleteTeamRequest" name="DeleteTeamRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:DeleteTeamResponse" name="DeleteTeamResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeletePerson">
+      <wsdl:input message="tns:DeletePersonRequest" name="DeletePersonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:DeletePersonResponse" name="DeletePersonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePerson">
+      <wsdl:input message="tns:CreatePersonRequest" name="CreatePersonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:CreatePersonResponse" name="CreatePersonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateCave">
+      <wsdl:input message="tns:CreateCaveRequest" name="CreateCaveRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:CreateCaveResponse" name="CreateCaveResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPersonById">
+      <wsdl:input message="tns:GetPersonByIdRequest" name="GetPersonByIdRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:GetPersonByIdResponse" name="GetPersonByIdResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FindAllCaves">
+      <wsdl:input message="tns:FindAllCavesRequest" name="FindAllCavesRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:FindAllCavesResponse" name="FindAllCavesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FindAllPersons">
+      <wsdl:input message="tns:FindAllPersonsRequest" name="FindAllPersonsRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:FindAllPersonsResponse" name="FindAllPersonsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDragon">
+      <wsdl:input message="tns:DeleteDragonRequest" name="DeleteDragonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:DeleteDragonResponse" name="DeleteDragonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDragonById">
+      <wsdl:input message="tns:GetDragonByIdRequest" name="GetDragonByIdRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:GetDragonByIdResponse" name="GetDragonByIdResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCave">
+      <wsdl:input message="tns:DeleteCaveRequest" name="DeleteCaveRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:DeleteCaveResponse" name="DeleteCaveResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FindAllTeams">
+      <wsdl:input message="tns:FindAllTeamsRequest" name="FindAllTeamsRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:FindAllTeamsResponse" name="FindAllTeamsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDragon">
+      <wsdl:input message="tns:CreateDragonRequest" name="CreateDragonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:CreateDragonResponse" name="CreateDragonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCaveById">
+      <wsdl:input message="tns:GetCaveByIdRequest" name="GetCaveByIdRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:GetCaveByIdResponse" name="GetCaveByIdResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTeam">
+      <wsdl:input message="tns:UpdateTeamRequest" name="UpdateTeamRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:UpdateTeamResponse" name="UpdateTeamResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePerson">
+      <wsdl:input message="tns:UpdatePersonRequest" name="UpdatePersonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:UpdatePersonResponse" name="UpdatePersonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDragon">
+      <wsdl:input message="tns:UpdateDragonRequest" name="UpdateDragonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:UpdateDragonResponse" name="UpdateDragonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCave">
+      <wsdl:input message="tns:UpdateCaveRequest" name="UpdateCaveRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:UpdateCaveResponse" name="UpdateCaveResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMinByNameDragon">
+      <wsdl:input message="tns:GetMinByNameDragonRequest" name="GetMinByNameDragonRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:GetMinByNameDragonResponse" name="GetMinByNameDragonResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SchemaPortSoap11" type="tns:SchemaPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetTeamById">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetTeamByIdRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetTeamByIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CountByTypeDragon">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="CountByTypeDragonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CountByTypeDragonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CountByTypeGreaterDragon">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="CountByTypeGreaterDragonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CountByTypeGreaterDragonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateTeam">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="CreateTeamRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CreateTeamResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchDragons">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="SearchDragonsRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="SearchDragonsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTeam">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="DeleteTeamRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="DeleteTeamResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeletePerson">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="DeletePersonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="DeletePersonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePerson">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="CreatePersonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CreatePersonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateCave">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="CreateCaveRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CreateCaveResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPersonById">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetPersonByIdRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetPersonByIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FindAllCaves">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="FindAllCavesRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="FindAllCavesResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FindAllPersons">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="FindAllPersonsRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="FindAllPersonsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDragon">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="DeleteDragonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="DeleteDragonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDragonById">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetDragonByIdRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetDragonByIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCave">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="DeleteCaveRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="DeleteCaveResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FindAllTeams">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="FindAllTeamsRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="FindAllTeamsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDragon">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="CreateDragonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CreateDragonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCaveById">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetCaveByIdRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCaveByIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTeam">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="UpdateTeamRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="UpdateTeamResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePerson">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="UpdatePersonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="UpdatePersonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDragon">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="UpdateDragonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="UpdateDragonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCave">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="UpdateCaveRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="UpdateCaveResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMinByNameDragon">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetMinByNameDragonRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetMinByNameDragonResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SchemaPortService">
+    <wsdl:port binding="tns:SchemaPortSoap11" name="SchemaPortSoap11">
+      <soap:address location="https://localhost:9876/soa/api/v1/ws"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
